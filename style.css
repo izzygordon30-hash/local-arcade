@@ -1,0 +1,84 @@
+@font-face {
+    font-family: "ArcadeFont";
+    src: url("Fonts/ARCADECLASSIC.TTF") format("truetype");
+}
+
+body {
+    background-color: rgb(66, 66, 134);
+    font-family: "ArcadeFont", monospace;
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.05;
+    z-index: 1000;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
+}
+
+a {
+    font-family: "ArcadeFont", monospace;
+    color: inherit;          /* pulls the parent's text color instead of default blue */
+    text-decoration: none;   /* kills the underline, optional */
+}
+
+a:hover {
+    font-family: "ArcadeFont", monospace;
+    transition: font-size 0.5s ease-in-out;
+    font-size: large;
+    color: red;          /* pulls the parent's text color instead of default blue */
+    text-decoration: none;   /* kills the underline, optional */
+}
+
+#usermsg-dwl-link {
+    display: block;
+    width: 900px;
+    height: 24px;
+    line-height: 24px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    text-align: center;
+}
+
+.text-center {
+    text-align: center;
+    image-rendering: pixelated;
+}
+
+#arcade {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+#asset-arcade-screen {
+    display: block;
+    width: 900px;   /* pick one number and commit to it */
+    pointer-events: none;
+}
+
+#arcade-screen {
+    position: relative;
+    width: 900px;   /* match the image width exactly */
+}
+
+#chip8-screen {
+    position: absolute;
+    top: 101px;
+    left: 132px;
+    width: 645px;
+    height: 459px;
+    z-index: 1;
+}
+
+#asset-arcade-glass {
+    position: absolute;
+    top: 101px;      /* same as #chip8-screen */
+    left: 132px;     /* same as #chip8-screen */
+    width: 645px;    /* same as #chip8-screen */
+    pointer-events: none;
+    z-index: 2;
+}
